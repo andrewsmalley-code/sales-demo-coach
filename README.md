@@ -21,13 +21,13 @@ The coach works on both Edge sites: the facility site (`www.storedgefms.com`) an
 
 ### What the script does when the coach is off
 
-Nothing to Edge or Corporate pages. The only thing it adds is the small **Demo coach** tab at the top center. It does not read the page, run timers or change layout until a rep switches the coach on for that browser tab. If you ever suspect the script, use Exit, or turn it off in Tampermonkey.
+Nothing to Edge or Corporate pages. The only thing it adds is the small **Solutions Playbook** tab at the top center. It does not read the page, run timers or change layout until a rep switches the coach on for that browser tab. If you ever suspect the script, use Exit, or turn it off in Tampermonkey.
 
 ### Safety net
 
 If the side-by-side view ever fails to draw (for example a white screen), the coach notices after about 8 seconds, turns itself off for that tab, reloads plain Edge and shows a note. Pages that cannot be shown beside the coach are handled the same way.
 
-The coach is **off by default**. A rep's Edge is plain until they click the **Demo coach** tab at the top center and the tab reloads with the panel. That choice lasts for that browser tab only.
+The coach is **off by default**. A rep's Edge is plain until they click the **Solutions Playbook** tab at the top center and the tab reloads with the panel. That choice lasts for that browser tab only.
 
 ## Block library and your own blocks
 
@@ -90,20 +90,20 @@ Limits: the AI cannot see Edge, so it relies on what the rep says. Whether voice
 
 1. Install the Tampermonkey extension in Chrome.
 2. Open the raw URL of `sales-demo-coach.user.js` on GitHub. Tampermonkey offers to install it. Click Install.
-3. Open the Edge demo facility and click the **Demo coach** tab at the top center. The page reloads with the panel on the right.
+3. Open the Edge demo facility and click the **Solutions Playbook** tab at the top center. The page reloads with the panel on the right.
 
-Resizing: drag the divider between Edge and the panel left or right. Double-click it to reset to the default width. With the divider selected (click it or Tab to it), the left and right arrow keys widen or narrow the panel in small steps. The width is remembered and used on both Edge sites. It stays between 280 and 720 pixels, and always leaves room for Edge.
+Resizing: drag the divider between Edge and the panel left or right. Double-click it to reset to the default width. With the divider selected (click it or Tab to it), the left and right arrow keys widen or narrow the panel in small steps. The width is remembered and used on both Edge sites. It stays between 340 and 720 pixels, and always leaves room for Edge.
 
 Panel buttons:
 
 - **Pop out** opens the coach in its own window and gives Edge the full width back. Use it on client calls (see below).
-- **Hide** collapses the panel so Edge gets the full width. Click the Demo coach tab to bring it back.
+- **Hide** collapses the panel so Edge gets the full width. Click the Solutions Playbook tab to bring it back.
 - **Exit** turns the coach off and returns the tab to plain Edge.
 
 ## Push an update
 
 1. Edit the content section at the top of the script (blocks, steps, talk tracks, questions).
-2. Raise `@version`, for example `0.11.0` to `0.11.1`.
+2. Raise `@version`, for example `0.12.2` to `0.12.3`.
 3. Commit to `main`. Tampermonkey checks `@updateURL` on its own schedule (once a day by default) and installs the new version. A rep can also click Check for userscript updates.
 
 Without a version bump, nobody gets the change.
@@ -133,7 +133,7 @@ Each step can point at a left-menu item (`{n:"PAST DUE"}`), a CSS selector (`{s:
 
 ## Known limits of this version
 
-- **Links to other sites.** Facility and Corporate are handled (see above). Any other site, such as the sign-in page or the Website Builder, may refuse to appear inside a frame. When a rep clicks a link to one of those, the coach opens it as a normal page and turns itself off for that tab, with a note. Click Demo coach to turn it back on. The same happens if Edge's session expires and it redirects to sign-in.
+- **Links to other sites.** Facility and Corporate are handled (see above). Any other site, such as the sign-in page or the Website Builder, may refuse to appear inside a frame. When a rep clicks a link to one of those, the coach opens it as a normal page and turns itself off for that tab, with a note. Click Solutions Playbook to turn it back on. The same happens if Edge's session expires and it redirects to sign-in.
 - **Pop-out and Corporate.** The pop-out coach window does not follow a rep across to the other site. After switching, press Pop out again.
 - **Corporate blocks are written from the Corporate settings pages as they appear today** (menu and tile names). Highlights use those names, so if a tile is renamed, update the block.
 - **Edge loads twice when the coach is switched on.** The coach waits for the page to finish loading, then rebuilds the tab as the side-by-side view, so the page appears, then reloads inside the frame. Leftover page scripts from the first load can keep running in the background of the tab.

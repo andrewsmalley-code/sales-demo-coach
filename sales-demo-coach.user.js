@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Sales Demo Coach
 // @namespace    https://github.com/andrewsmalley-code/sales-demo-coach
-// @version      0.12.0
+// @version      0.12.2
 // @description  Plan a Storable Edge demo around what the prospect needs, then run it from a side panel that sits beside Edge (facility and Corporate level), with optional highlights on the Edge page.
 // @author       Sales Enablement
 // @match        https://www.storedgefms.com/*
@@ -723,11 +723,11 @@
     ".dock{height:100vh;width:100%}",
     ".toast{position:fixed;left:50%;top:40px;transform:translateX(-50%);z-index:2147483000;max-width:min(420px,90vw);background:#141B4D;color:#fff;border-radius:10px;padding:10px 14px;font:500 13.5px/1.4 'DM Sans',system-ui,sans-serif;box-shadow:0 6px 24px rgba(20,27,77,.35)}",
     "button{font:inherit;color:inherit;cursor:pointer}",
-    ".hd{background:#141B4D;border-bottom:3px solid #DE754C;color:#fff;padding:12px 14px;display:flex;align-items:center;gap:10px;flex:none}",
-    ".hd svg{flex:none}.hd h1{font-size:16px;font-weight:800;margin:0;flex:1;letter-spacing:-.01em}",
-    ".hbtn{background:rgba(255,255,255,.12);border:0;color:#fff;border-radius:7px;padding:5px 9px;font-size:12.5px;font-weight:500}.hbtn:hover{background:rgba(255,255,255,.22)}",
-    ".tabs{display:flex;gap:2px;padding:8px 12px 0;background:#fff;border-bottom:1px solid #D7DBE6;flex:none}",
-    ".tabs button{border:0;background:none;padding:8px 8px;font-weight:500;color:#4B5380;border-bottom:3px solid transparent;margin-bottom:-1px}",
+    ".hd{background:#141B4D;border-bottom:3px solid #DE754C;color:#fff;padding:12px 12px;display:flex;align-items:center;gap:8px;flex:none}",
+    ".hd svg{flex:none}.hd h1{font-size:14px;font-weight:800;margin:0;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:-.01em}",
+    ".hbtn{background:rgba(255,255,255,.12);border:0;color:#fff;border-radius:7px;padding:5px 7px;font-size:12px;font-weight:500;white-space:nowrap;flex:none}.hbtn:hover{background:rgba(255,255,255,.22)}",
+    ".tabs{display:flex;gap:0;padding:8px 8px 0;overflow-x:auto;scrollbar-width:none;background:#fff;border-bottom:1px solid #D7DBE6;flex:none}",
+    ".tabs button{border:0;background:none;padding:8px 9px;white-space:nowrap;flex:none;font-weight:500;color:#4B5380;border-bottom:3px solid transparent;margin-bottom:-1px}",
     ".tabs button[aria-pressed=true]{color:#141B4D;font-weight:700;border-bottom-color:#DE754C}",
     ".body{overflow:auto;padding:14px;flex:1;min-height:0;display:flex;flex-direction:column;gap:14px}",
     ".warn{background:#FBE9E1;border-radius:9px;padding:9px 11px;font-size:12.5px;color:#7A2E12}",
@@ -790,7 +790,7 @@
     var btns = mode === "dock"
       ? '<button class="hbtn" data-act="pop" title="Open the coach in its own window. Use this on client calls so the panel is not part of the shared tab.">Pop out</button><button class="hbtn" data-act="close" title="Hide the panel and give Edge the full width">Hide</button><button class="hbtn" data-act="exit" title="Turn the coach off and go back to plain Edge">Exit</button>'
       : '<button class="hbtn" data-act="dock">Dock in Edge</button>';
-    return '<div class="hd">' + logo() + '<h1>Demo coach</h1>' + btns + '</div>' +
+    return '<div class="hd">' + logo() + '<h1>Solutions Playbook</h1>' + btns + '</div>' +
       '<div class="tabs"><button data-act="view" data-v="plan" aria-pressed="' + (S.view === "plan") + '">Plan</button><button data-act="view" data-v="lib" aria-pressed="' + (S.view === "lib") + '">Library</button><button data-act="view" data-v="run" aria-pressed="' + (S.view === "run") + '">Run</button><button data-act="view" data-v="practice" aria-pressed="' + (S.view === "practice") + '">Practice</button><button data-act="view" data-v="glean" aria-pressed="' + (S.view === "glean") + '">Agents</button></div>';
   }
 
@@ -977,7 +977,7 @@
   }
   function gleanView() {
     var list = allAgents(), cur = currentAgent();
-    var h = '<div class="sec"><h2>Open an agent</h2><p class="hint">Opens Glean in a new browser tab, signed in as you. Sales Demo Coach never sees what you ask or what Glean answers.</p>' +
+    var h = '<div class="sec"><h2>Open an agent</h2><p class="hint">Opens Glean in a new browser tab, signed in as you. Solutions Playbook never sees what you ask or what Glean answers.</p>' +
       '<select id="gl-sel" aria-label="Glean agent" style="margin-top:8px">' + list.map(function (a) { return '<option value="' + esc(a.url) + '"' + (cur && a.url === cur.url ? " selected" : "") + '>' + esc(a.label) + '</option>'; }).join("") + '</select>' +
       '<div class="row2" style="margin-top:8px"><button class="primary" data-act="glean-open">Open in Glean</button>' +
       (cur && cur.mine ? '<button class="ghost" data-act="glean-rm" data-i="' + (list.indexOf(cur) - GLEAN_AGENTS.length) + '">Remove this agent</button>' : '') + '</div></div>';
@@ -1416,7 +1416,7 @@
   }
   // ---------- the draggable divider between Edge and the panel ----------
   var dividerEl = null;
-  function clampW(w) { return Math.max(280, Math.min(Math.min(720, window.innerWidth - 320), Math.round(w))); }
+  function clampW(w) { return Math.max(340, Math.min(Math.min(720, window.innerWidth - 320), Math.round(w))); }
   function applyLayout() {                        // Edge's frame takes whatever width the panel leaves
     var docked = shellMode && S.open && !S.popped && !T.hidden;
     S.panelW = clampW(S.panelW || PANEL_W);
@@ -1468,7 +1468,7 @@
     var root = host.attachShadow({ mode: "open" });
     var sheet = new CSSStyleSheet(); sheet.replaceSync(CSS); root.adoptedStyleSheets = [sheet];
     launcher = document.createElement("button"); launcher.className = "launch";
-    launcher.innerHTML = logo() + "<span>Demo coach</span>"; launcher.setAttribute("aria-label", "Open the demo coach");
+    launcher.innerHTML = logo() + "<span>Solutions Playbook</span>"; launcher.setAttribute("aria-label", "Open the Solutions Playbook");
     launcher.addEventListener("click", onLauncher);
     root.appendChild(launcher);
     toastEl = document.createElement("div"); toastEl.className = "toast"; toastEl.hidden = true; toastEl.setAttribute("role", "status");
@@ -1490,7 +1490,7 @@
   /* ---------- the coach window ---------- */
   function mountPop(w) {
     try {
-      w.document.open(); w.document.write("<!doctype html><title>Demo coach</title><body style='margin:0'></body>"); w.document.close();
+      w.document.open(); w.document.write("<!doctype html><title>Solutions Playbook</title><body style='margin:0'></body>"); w.document.close();
       var sheet = new w.CSSStyleSheet(); sheet.replaceSync(CSS + "body{margin:0;background:#F4F6FA}");
       w.document.adoptedStyleSheets = [sheet];
       var panel = w.document.createElement("div"); panel.className = "panel pop"; wire(panel);
@@ -1516,7 +1516,7 @@
     var feat = "popup=yes,width=" + width + ",height=" + (sw.availHeight || 860) +
       ",left=" + ((sw.availLeft || 0) + (sw.availWidth || 1400) - width) + ",top=" + (sw.availTop || 0);
     var w = window.open("", "edgeDemoCoachWin", feat);
-    if (!w) { toast("The browser blocked the coach window. Allow pop-ups for www.storedgefms.com, then click Demo coach again."); return; }
+    if (!w) { toast("The browser blocked the coach window. Allow pop-ups for www.storedgefms.com, then click Solutions Playbook again."); return; }
     if (!mountPop(w)) { toast("Could not open the coach window."); return; }
     S.popped = true; save(); renderAll();
   }
@@ -1550,12 +1550,12 @@
       }
       renderAll();
       startTick(); startClock(); watchdog();
-    } else {                                      // plain Edge: only the Demo coach tab is added
+    } else {                                      // plain Edge: only the Solutions Playbook tab is added
       var plain = function () {
         mountOverlay(); renderAll();
         var note = null; try { note = sessionStorage.getItem(NOTE_KEY); sessionStorage.removeItem(NOTE_KEY); } catch (e) {}
-        if (note === "draw") toast("The coach could not draw this page beside Edge, so it was turned off. Edge is back to normal. You can try Demo coach again.");
-        else if (note) toast("Edge moved to a page that cannot be shown beside the coach, so the coach was turned off. Click Demo coach to turn it back on.");
+        if (note === "draw") toast("The coach could not draw this page beside Edge, so it was turned off. Edge is back to normal. You can try Solutions Playbook again.");
+        else if (note) toast("Edge moved to a page that cannot be shown beside the coach, so the coach was turned off. Click Solutions Playbook to turn it back on.");
       };
       if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", plain); else plain();
     }
