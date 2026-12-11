@@ -1,4 +1,4 @@
-# Edge Demo Coach
+# Sales Demo Coach
 
 A Tampermonkey userscript for Storable Edge (`https://www.storedgefms.com/*`).
 A sales rep picks what the prospect needs and how long the meeting is. The coach builds an ordered demo plan, then guides the rep through it with highlights on the real Edge screens, talk tracks and discovery questions.
@@ -82,14 +82,14 @@ Limits: the AI cannot see Edge, so it relies on what the rep says. Whether voice
 
 ## Set up (repo owner, once)
 
-1. The repo is `andrewsmalley-code/edge-demo-coach`, with `edge-demo-coach.user.js` on the `main` branch.
+1. The repo is `andrewsmalley-code/sales-demo-coach`, with `sales-demo-coach.user.js` on the `main` branch.
 2. The `@namespace`, `@updateURL` and `@downloadURL` lines in the script header point at that repo. If the repo is ever moved or renamed, update those three lines.
 3. If the repo is private, reps cannot fetch the raw file anonymously. Use a public repo for the script and keep customer-specific notes out of it, or host the raw file somewhere your team can reach.
 
 ## Install (each rep)
 
 1. Install the Tampermonkey extension in Chrome.
-2. Open the raw URL of `edge-demo-coach.user.js` on GitHub. Tampermonkey offers to install it. Click Install.
+2. Open the raw URL of `sales-demo-coach.user.js` on GitHub. Tampermonkey offers to install it. Click Install.
 3. Open the Edge demo facility and click the **Demo coach** tab at the top center. The page reloads with the panel on the right.
 
 Resizing: drag the divider between Edge and the panel left or right. Double-click it to reset to the default width. With the divider selected (click it or Tab to it), the left and right arrow keys widen or narrow the panel in small steps. The width is remembered and used on both Edge sites. It stays between 280 and 720 pixels, and always leaves room for Edge.
@@ -103,7 +103,7 @@ Panel buttons:
 ## Push an update
 
 1. Edit the content section at the top of the script (blocks, steps, talk tracks, questions).
-2. Raise `@version`, for example `0.10.2` to `0.10.3`.
+2. Raise `@version`, for example `0.11.0` to `0.11.1`.
 3. Commit to `main`. Tampermonkey checks `@updateURL` on its own schedule (once a day by default) and installs the new version. A rep can also click Check for userscript updates.
 
 Without a version bump, nobody gets the change.
